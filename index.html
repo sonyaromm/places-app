@@ -288,6 +288,33 @@ button:disabled{opacity:.6}
 @keyframes wType{to{width:100%}}
 @keyframes wUp{to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.wLogo,.wTag,.wBtns,.wTop{animation:none!important;opacity:1!important;transform:none!important;filter:none!important;width:auto!important}.wGrain{animation:none}}
+/* feed, profile tabs, to go (2026-12-11) */
+.ppill{position:relative;height:32px;padding:0 12px;border-radius:16px;background:#F4F3F1;color:#111216;display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:500}
+.ppill::after{content:'';position:absolute;inset:-6px 0}
+#pTabs{display:flex;border-bottom:1px solid var(--line)}
+#pTabs button{flex:1;height:44px;font-size:15px;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+#pTabs button.on{color:var(--ink);font-weight:500;border-bottom-color:#3D4729}
+#pTabs span{color:var(--muted);font-weight:400}
+.fhead{display:flex;align-items:center;gap:10px}
+.fav{width:36px;height:36px;border-radius:18px;flex:none;display:grid;place-items:center;background:var(--orb);color:#fff;font-size:15px;font-weight:500}
+.fwho{display:flex;flex-direction:column;min-width:0}.fwho b{font-size:15px;font-weight:500}.fwho span{font-size:13px;color:var(--ink2)}
+.fph{position:relative;display:block;width:100%;height:340px;margin-top:10px;border-radius:22px;overflow:hidden;background-size:cover!important;background-position:center!important;text-align:left}
+.fttl{position:absolute;left:16px;right:16px;bottom:14px;color:#fff;display:flex;flex-direction:column;gap:4px;z-index:1}
+.fnote{margin:10px 0 0;font-family:'Newsreader',serif;font-style:italic;font-size:19px;line-height:1.3}
+.fact{display:flex;align-items:center;gap:4px;margin-top:6px}
+.fact button{width:44px;height:44px;display:grid;place-items:center;color:var(--ink)}
+.fact button.on svg{fill:#3D4729;stroke:#3D4729}
+.frate{height:30px;padding:0 12px;border-radius:15px;background:var(--orb);color:#fff;display:inline-flex;align-items:center;font-size:13px;font-weight:500}
+.tgbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.tglock{display:flex;align-items:center;gap:5px;font-size:13px;color:var(--muted)}
+.tggrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 8px}
+.tgb{display:flex;flex-direction:column;gap:4px;text-align:left}
+.tgm{height:130px;border-radius:16px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2px;width:100%}
+.tgm i{background-size:cover!important;background-position:center!important}
+.tgb b{font-size:15px;font-weight:500;margin-top:4px}.tgb span{font-size:12px;color:var(--muted)}
+.tgrow{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border-radius:16px;text-align:left}
+.tgrow .tgm{width:48px;height:48px;border-radius:12px;flex:none}
+.tgrow.on{background:#EEF0E8}
 </style>
 </head>
 <body>
@@ -361,6 +388,15 @@ button:disabled{opacity:.6}
     <div id="fActive" style="display:flex;gap:8px;flex:none"></div>
   </div>
   <div class="pad" id="exList" style="margin-top:16px"></div>
+</section>
+
+<!-- ========== FEED ========== -->
+<section class="screen" id="s-feed" data-tabs="feed">
+  <div class="pad top" style="display:flex;flex-direction:column;gap:6px">
+    <div class="serif" style="font-size:38px;line-height:1">Feed</div>
+    <div style="font-size:15px;color:var(--ink2)">Fresh haunts from people</div>
+  </div>
+  <div class="pad" id="feedList" style="margin-top:18px;display:flex;flex-direction:column;gap:28px"></div>
 </section>
 
 <!-- ========== PLACE ========== -->
@@ -450,11 +486,15 @@ button:disabled{opacity:.6}
     <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,18,22,.35),rgba(17,18,22,0) 50%)"></div>
     <div class="pad" style="position:absolute;left:0;right:0;top:calc(var(--top) + 8px);display:flex;align-items:center;justify-content:space-between">
       <div class="gpill" id="pHandle">@sonyaromm</div>
-      <button class="gpill" aria-label="Edit profile" id="pMenu" style="width:40px;padding:0;justify-content:center"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+      <div style="display:flex;gap:8px"><button class="gpill" aria-label="Messages" data-toast="Messages are coming soon" style="width:40px;padding:0;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"><path d="M21 3L10 14"/><path d="M21 3l-7 18-4-7-7-4z"/></svg></button>
+      <button class="gpill" aria-label="Edit profile" id="pMenu" style="width:40px;padding:0;justify-content:center"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button></div>
     </div>
   </div>
   <div class="pad" style="display:flex;flex-direction:column;gap:10px;align-items:flex-start;margin-top:-46px;position:relative">
-    <img id="pAvatar" src="img/avatar.jpg" alt="Profile photo" style="width:92px;height:92px;border-radius:46px;flex:none;object-fit:cover;border:4px solid #fff">
+    <div style="align-self:stretch;display:flex;justify-content:space-between;align-items:flex-end;gap:10px">
+      <img id="pAvatar" src="img/avatar.jpg" alt="Profile photo" style="width:92px;height:92px;border-radius:46px;flex:none;object-fit:cover;border:4px solid #fff">
+      <button class="ppill" data-go="map" data-mapmode="places" style="background:#EEF0E8;color:#3D4729;margin-bottom:4px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 6l5.5-2 7 2.5L21 4.5v13.5l-5.5 2-7-2.5L3 19.5z"/></svg><span id="pMapTx">My map</span></button>
+    </div>
     <div style="display:flex;flex-direction:column;gap:5px">
       <div class="serif" id="pName" style="font-size:32px;line-height:1">Sofia</div>
       <div id="pTaste" class="mono" style="display:none;color:var(--moss)"></div>
@@ -463,20 +503,40 @@ button:disabled{opacity:.6}
   </div>
   <div class="pad" id="socials" style="margin-top:14px;display:flex;flex-wrap:wrap;gap:8px"></div>
   <div class="pad" id="authBanner" style="margin-top:14px;display:none"><button class="btn dark" style="width:100%" data-go="auth">Log in or create account</button></div>
+  <div class="pad" style="margin-top:14px;display:flex;gap:6px;flex-wrap:wrap">
+    <button class="ppill" id="pEdit">Edit profile</button>
+    <button class="ppill" id="pShare"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 13v6h14v-6"/></svg>Share profile</button>
+  </div>
+  <div hidden>
   <button data-go="stats" aria-label="Your stats" style="flex:none;margin:18px 20px 0;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);text-align:center">
     <div><div class="serif" id="stCountries" style="font-size:28px;line-height:1">0</div><div class="mono" style="margin-top:4px">countries</div></div>
     <div><div class="serif" id="stPlaces" style="font-size:28px;line-height:1">0</div><div class="mono" style="margin-top:4px">places</div></div>
     <div><div class="serif" id="stCities" style="font-size:28px;line-height:1">0</div><div class="mono" style="margin-top:4px">cities</div></div>
   </button>
-  <button data-tab="map" data-mapmode="places" style="flex:none;margin:14px 20px 0;height:96px;border-radius:18px;position:relative;overflow:hidden;background:#D9CDB8;text-align:left">
+  <button data-go="map" data-mapmode="places" style="flex:none;margin:14px 20px 0;height:96px;border-radius:18px;position:relative;overflow:hidden;background:#D9CDB8;text-align:left">
     <img src="data/map-preview.svg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9">
     <div style="position:absolute;left:16px;bottom:12px;right:16px;display:flex;justify-content:space-between;align-items:flex-end">
       <div><div class="serif" style="font-size:24px;line-height:1">My map</div><div style="font-size:14px;color:var(--ink2);margin-top:4px" id="mapCardSub">Places and countries you've been to</div></div>
       <span class="mono" style="color:var(--ink)">Open →</span>
     </div>
   </button>
-  <div class="pad" style="margin-top:24px;display:flex;justify-content:space-between;align-items:baseline"><div class="serif" style="font-size:26px">My haunts</div><span class="mono" id="myCount"></span></div>
+  <div class="pad" style="margin-top:24px;display:flex;justify-content:space-between;align-items:baseline"><div class="serif" style="font-size:26px">My haunts</div><span class="mono" id="myCount" data-old></span></div>
+  </div>
+  <div class="pad" style="margin-top:20px"><div id="pTabs" role="tablist">
+    <button role="tab" data-ptab="haunts" class="on">Haunts <span id="ptN1"></span></button>
+    <button role="tab" data-ptab="togo">To go <span id="ptN2"></span></button>
+    <button role="tab" data-ptab="guides">Guides</button>
+  </div></div>
+  <div id="pHaunts">
   <div class="pad" id="myList" style="margin-top:6px"></div>
+  </div>
+  <div class="pad" id="togoBody" hidden style="margin-top:14px"></div>
+  <div class="pad" id="guidesBody" hidden style="margin-top:14px">
+    <div style="background:var(--paper2);border-radius:22px;padding:24px 20px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center">
+      <div class="serif" style="font-size:24px">Guides are coming soon</div>
+      <div style="font-size:15px;color:var(--ink2);max-width:280px">Turn the haunts you loved into a guide with your tips, and share it with anyone.</div>
+    </div>
+  </div>
   <div hidden><div id="top4"></div><div id="ptabs"></div><div id="ptBody"></div></div>
 </section>
 
@@ -644,14 +704,16 @@ button:disabled{opacity:.6}
 </section>
 
 <!-- ========== MAP ========== -->
-<section class="screen" id="s-map" data-tabs="map" style="padding-bottom:0;overflow:hidden">
+<section class="screen no-tabs" id="s-map" style="padding-bottom:0;overflow:hidden">
   <div id="mapBox" style="position:absolute;inset:0;background:#F4F3F1"></div>
   <div style="position:absolute;top:calc(var(--top) + 6px);left:12px;right:12px;display:flex;align-items:center;gap:8px;z-index:500">
+    <button class="icon-btn" data-back aria-label="Back" style="flex:none;background:rgba(245,241,236,.92);box-shadow:0 2px 10px rgba(17,18,22,.15)"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#111216" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10H4M9 5l-5 5 5 5"/></svg></button>
     <div style="margin:0 auto;display:flex;background:rgba(245,241,236,.92);border-radius:22px;padding:3px;box-shadow:0 2px 10px rgba(17,18,22,.15)">
       <button class="chip" id="mapModeA" style="border:0">Everyone</button><button class="chip on" id="mapModeP" style="border:0">Mine</button><button class="chip" id="mapModeC" style="border:0">Countries</button>
     </div>
+    <div style="width:44px;flex:none"></div>
   </div>
-  <div style="position:absolute;left:12px;right:12px;bottom:calc(92px + var(--bot));z-index:500;background:rgba(245,241,236,.94);border-radius:22px;padding:14px 18px;display:flex;justify-content:space-around;text-align:center;box-shadow:0 4px 20px rgba(17,18,22,.18)">
+  <div style="position:absolute;left:12px;right:12px;bottom:calc(20px + var(--bot));z-index:500;background:rgba(245,241,236,.94);border-radius:22px;padding:14px 18px;display:flex;justify-content:space-around;text-align:center;box-shadow:0 4px 20px rgba(17,18,22,.18)">
     <div><div class="serif" id="mapNPlaces" style="font-size:26px;line-height:1">0</div><div class="mono" style="margin-top:4px">on the map</div></div>
     <div><div class="serif" id="mapNCountries" style="font-size:26px;line-height:1">0</div><div class="mono" style="margin-top:4px">countries</div></div>
     <div><div class="serif" id="mapPct" style="font-size:26px;line-height:1">0%</div><div class="mono" style="margin-top:4px">of the world</div></div>
@@ -710,6 +772,16 @@ button:disabled{opacity:.6}
   </div>
 </div>
 
+<!-- to go: save to board -->
+<div id="togoSheet" style="position:absolute;inset:0;z-index:40;display:none">
+  <div data-tgclose style="position:absolute;inset:0;background:rgba(15,17,15,.45)"></div>
+  <div class="sheet-panel" style="position:absolute;left:12px;right:12px;bottom:calc(12px + var(--bot));background:var(--paper);border-radius:28px;padding:10px 10px 12px;display:flex;flex-direction:column;max-height:80%;overflow-y:auto"><div style="width:40px;height:5px;border-radius:3px;background:var(--line);margin:2px auto 8px"></div>
+    <div id="tgTitle" style="font-weight:600;font-size:15px;padding:2px 12px 6px">Save to</div>
+    <div id="tgList"></div>
+    <form id="tgNew" style="display:flex;gap:8px;padding:8px 10px 0"><input class="input" id="tgName" placeholder="New board, e.g. Tokyo spring" maxlength="40" autocomplete="off" style="flex:1"><button class="btn dark" type="submit" style="flex:none;padding:0 18px">Create</button></form>
+  </div>
+</div>
+
 <!-- create sheet -->
 <div id="sheet" style="position:absolute;inset:0;z-index:40;display:none">
   <div data-sheetclose style="position:absolute;inset:0;background:rgba(15,17,15,.45)"></div>
@@ -750,7 +822,7 @@ button:disabled{opacity:.6}
 
 <nav id="tabs" class="hide">
   <button data-tab="explore" class="on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>Explore</button>
-  <button data-tab="map" data-mapmode="all"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M3 6l5.5-2 7 2.5L21 4.5v13.5l-5.5 2-7-2.5L3 19.5z"/><path d="M8.5 4v13.5M15.5 6.5V20"/></svg>Map</button>
+  <button data-tab="feed"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="10" rx="2.5"/><path d="M4 17.5h16M4 20.5h10"/></svg>Feed</button>
   <button data-sheet class="add" aria-label="Create"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
   <button data-tab="profile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1.2-3.6 4-5.2 7-5.2s5.8 1.6 7 5.2"/></svg>Profile</button>
 </nav>
@@ -1416,7 +1488,7 @@ function renderStats(){
       <div style="display:flex;justify-content:space-between;align-items:baseline"><div class="mono">Countries</div><button class="mono" data-go="countries" style="color:var(--ink);padding:10px 0">Edit →</button></div>
       <div style="display:flex;flex-wrap:wrap;gap:8px">${cs.length?cs.map(c=>`<span class="chip" style="display:inline-flex;align-items:center;pointer-events:none">${esc(regionName(c))}</span>`).join(''):'<span style="font-size:14px;color:var(--ink2)">Add the countries you’ve been to</span>'}</div>
     </div>
-    <button data-tab="map" data-mapmode="places" class="btn line">Open my map</button>
+    <button data-go="map" data-mapmode="places" class="btn line">Open my map</button>
     <div style="display:flex;flex-direction:column;gap:10px"><div class="mono">Your taste</div><div class="serif it" style="font-size:28px">${esc(taste)}</div>
       ${topTags.map(([t,n])=>`<div style="display:flex;flex-direction:column;gap:4px"><div style="display:flex;justify-content:space-between;font-size:14px"><span>${esc(tagLabel(t))}</span><span style="color:var(--ink2)">${n}</span></div><div class="hbar"><i style="width:${n/maxT*100}%"></i></div></div>`).join('')||'<div style="font-size:14px;color:var(--ink2)">Tag your places to see your taste</div>'}
     </div>
@@ -1465,7 +1537,7 @@ async function openMap(){
   $('#mapModeP').classList.toggle('on',mapMode==='places');$('#mapModeA').classList.toggle('on',mapMode==='all');$('#mapModeC').classList.toggle('on',mapMode==='countries');
 }
 $('#mapModeP').onclick=()=>{mapMode='places';openMap()};$('#mapModeA').onclick=()=>{mapMode='all';openMap()};
-$('#exMap').onclick=()=>{mapMode='all';stack=['map'];show('map',false)};
+$('#exMap').onclick=()=>{mapMode='all';show('map')};
 document.addEventListener('click',e=>{const m=e.target.closest('[data-mapmode]');if(m)mapMode=m.dataset.mapmode},true);$('#mapModeC').onclick=()=>{mapMode='countries';openMap()};
 
 /* location picker */
@@ -1557,7 +1629,7 @@ document.addEventListener('click',e=>{
   if(e.target.closest('[data-qaclose]')){$('#qa').style.display='none';return}
   const b=e.target.closest('[data-qa]');if(!b)return;const k=b.dataset.k,p=PLACES[k];$('#qa').style.display='none';
   if(b.dataset.qa==='open')openPlace(k);
-  if(b.dataset.qa==='map'){mapMode=p.mine?'places':'all';stack=['map'];show('map',false);setTimeout(()=>{if(MAP)MAP.setView([p.lat,p.lng],16)},500)}
+  if(b.dataset.qa==='map'){mapMode=p.mine?'places':'all';show('map');setTimeout(()=>{if(MAP)MAP.setView([p.lat,p.lng],16)},500)}
   if(b.dataset.qa==='share'){const url=p.rid!=null?webLink('h',p.rid):location.origin+location.pathname;const text=`${p.name.replace(/&[^;]+;/g,'')} — on haunts`;
     if(navigator.share)navigator.share({title:'haunts',text,url}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(text+' '+url);toast('Link copied')}}
 });
@@ -1779,6 +1851,66 @@ function openPendingPlace(){let id=null;try{id=sessionStorage.getItem('pendingPl
 $('#pHandle').style.cursor='pointer';
 $('#pHandle').addEventListener('click',async()=>{const u=MYPROFILE&&MYPROFILE.username;if(!u){toast('Log in to share your profile');return}
   const url=webLink('n',u);try{if(navigator.share){await navigator.share({title:'My haunts',url});return}await navigator.clipboard.writeText(url);toast('Profile link copied')}catch(_){}});
+
+/* ===== Feed · profile tabs · To go boards (2026-12-11) ===== */
+function fAgo(t){if(!t)return '';const m=Math.max(1,Math.round((Date.now()-t)/60000));if(m<60)return m+'m';const h=Math.round(m/60);if(h<24)return h+'h';const d=Math.round(h/24);if(d<7)return d+'d';return new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}
+const IC_SEND='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M21 3L10 14"/><path d="M21 3l-7 18-4-7-7-4z"/></svg>';
+const IC_SAVE='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M6 4h12v16l-6-4-6 4z"/></svg>';
+const IC_LOCK='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+function feedItems(){return Object.entries(PLACES).filter(([k,p])=>p.remote||(SHOW_DEMO&&p.demo)).sort((a,b)=>(b[1].date||0)-(a[1].date||0))}
+function renderFeed(){const el=$('#feedList');if(!el)return;const list=feedItems();
+  if(!list.length){el.innerHTML=`<div style="background:var(--paper2);border-radius:22px;padding:24px 20px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center"><div class="serif" style="font-size:24px">${LOADING?'Loading…':'No haunts yet'}</div><div style="font-size:15px;color:var(--ink2);max-width:270px">New haunts from people will show up here</div>${LOADING?'':'<button class="btn dark" data-go="add" style="margin-top:6px;width:100%">+ Add a place</button>'}</div>`;return}
+  el.innerHTML=list.map(([k,p])=>{const parts=String(p.name).split(',');const title=parts[0];const loc=(parts[1]||p.city||'').trim();
+    const au=p.author||'@guest';const letter=au.replace('@','').charAt(0).toUpperCase()||'h';const r=p.rating&&p.rating!=='—'&&Number(p.rating)?p.rating:'';
+    return `<article><div class="fhead"><span class="fav" aria-hidden="true">${letter}</span><div class="fwho"><b>${au}</b><span>${[loc,fAgo(p.date)].filter(Boolean).join(' · ')}</span></div></div>
+    <button class="fph" data-place="${k}" style="background:${p.bg}" aria-label="Open ${title}"><span class="pcShade"></span><span class="fttl">${loc?`<span class="pcLoc">${loc}</span>`:''}<span class="pcName">${title}</span></span></button>
+    ${p.note?`<p class="fnote">“${p.note}”</p>`:''}
+    <div class="fact">${r?`<span class="frate">★ ${r}</span>`:''}<span style="flex:1"></span><button data-send="${k}" aria-label="Send to a friend">${IC_SEND}</button><button data-save="${k}" class="${togoHas(k)?'on':''}" aria-label="Save to To go">${IC_SAVE}</button></div></article>`}).join('')}
+
+/* To go boards: private, kept on this phone for now */
+const TG_KEY='togoBoards';
+function tgLoad(){try{const b=JSON.parse(localStorage.getItem(TG_KEY)||'null');if(Array.isArray(b)&&b.length)return b.filter(x=>x&&x.id&&Array.isArray(x.keys))}catch(_){}return [{id:'b1',name:'To go',keys:[]}]}
+let TOGO=tgLoad(),tgCur=null,tgOpen=null;
+function tgSave(){try{localStorage.setItem(TG_KEY,JSON.stringify(TOGO))}catch(_){}}
+function togoHas(k){return TOGO.some(b=>b.keys.includes(k))}
+function mosaic(keys){const ps=keys.map(k=>PLACES[k]).filter(Boolean).slice(0,4);return [0,1,2,3].map(i=>`<i style="background:${ps[i]?ps[i].bg:'#F4F3F1'}"></i>`).join('')}
+function tgCount(){return new Set(TOGO.flatMap(b=>b.keys).filter(k=>PLACES[k])).size}
+function renderTgSheet(){$('#tgTitle').textContent=tgCur?'Save to':'New board';$('#tgList').style.display=tgCur?'block':'none';
+  $('#tgList').innerHTML=TOGO.map(b=>{const on=tgCur&&b.keys.includes(tgCur);const n=b.keys.filter(k=>PLACES[k]).length;
+    return `<button class="tgrow${on?' on':''}" data-tgb="${esc(b.id)}"><span class="tgm">${mosaic(b.keys)}</span><span style="flex:1;min-width:0"><span style="display:block;font-size:17px">${esc(b.name)}</span><span style="font-size:13px;color:var(--muted)">${n} ${n===1?'place':'places'}</span></span>${on?'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3D4729" stroke-width="2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>':''}</button>`}).join('')}
+function openTogo(k){tgCur=k||null;$('#tgName').value='';renderTgSheet();openSheet($('#togoSheet'))}
+function tgChanged(){tgSave();renderTgSheet();renderTogo();renderFeed();const n=tgCount();$('#ptN2').textContent=n||''}
+function renderTogo(){const el=$('#togoBody');if(!el)return;
+  if(tgOpen){const b=TOGO.find(x=>x.id===tgOpen);if(!b){tgOpen=null;return renderTogo()}const ps=b.keys.filter(k=>PLACES[k]);
+    el.innerHTML=`<div class="tgbar"><button class="ppill" data-tgback>← All boards</button><span style="font-size:15px;font-weight:500">${esc(b.name)}</span></div>`+
+      (ps.length?`<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${ps.map(k=>{const p=PLACES[k];return `<button class="ptile" data-place="${k}" style="background:${p.bg}"><span class="ptName">${p.name}</span></button>`}).join('')}</div>`
+        :`<div style="font-size:15px;color:var(--ink2);padding:8px 0">Nothing here yet. Tap the bookmark on a haunt in Feed to save it here.</div>`);return}
+  el.innerHTML=`<div class="tgbar"><span class="tglock">${IC_LOCK}Only you see these</span><button class="ppill" data-tgnew>+ New board</button></div>
+    <div class="tggrid">${TOGO.map(b=>{const n=b.keys.filter(k=>PLACES[k]).length;return `<button class="tgb" data-tgopen="${esc(b.id)}"><span class="tgm">${mosaic(b.keys)}</span><b>${esc(b.name)}</b><span>${n} ${n===1?'place':'places'}</span></button>`}).join('')}</div>
+    ${tgCount()?'':'<div style="font-size:14px;color:var(--ink2);margin-top:14px">Found a place you want to try? Tap the bookmark in Feed and drop it on a board.</div>'}`}
+function setPTab(t){$$('#pTabs [data-ptab]').forEach(b=>{const on=b.dataset.ptab===t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+  $('#pHaunts').hidden=t!=='haunts';$('#togoBody').hidden=t!=='togo';$('#guidesBody').hidden=t!=='guides';if(t==='togo'){tgOpen=null;renderTogo()}}
+document.addEventListener('click',e=>{
+  const pt=e.target.closest('[data-ptab]');if(pt){setPTab(pt.dataset.ptab);return}
+  const sv=e.target.closest('[data-save]');if(sv){openTogo(sv.dataset.save);return}
+  const sd=e.target.closest('[data-send]');if(sd){const p=PLACES[sd.dataset.send];if(!p)return;const url=p.rid!=null?webLink('h',p.rid):location.origin+location.pathname;const text=`${String(p.name).replace(/&[^;]+;/g,'')} — on haunts`;
+    if(navigator.share)navigator.share({title:'haunts',text,url}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(text+' '+url);toast('Link copied')}return}
+  if(e.target.closest('[data-tgclose]')){closeSheet($('#togoSheet'));return}
+  const tb=e.target.closest('[data-tgb]');if(tb&&tgCur){const b=TOGO.find(x=>x.id===tb.dataset.tgb);if(!b)return;const i=b.keys.indexOf(tgCur);
+    if(i>=0){b.keys.splice(i,1);toast('Removed from '+b.name)}else{b.keys.unshift(tgCur);toast('Saved to '+b.name)}tgChanged();return}
+  if(e.target.closest('[data-tgnew]')){openTogo(null);return}
+  const to=e.target.closest('[data-tgopen]');if(to){tgOpen=to.dataset.tgopen;renderTogo();return}
+  if(e.target.closest('[data-tgback]')){tgOpen=null;renderTogo();return}
+});
+$('#tgNew').addEventListener('submit',e=>{e.preventDefault();const name=$('#tgName').value.trim().slice(0,40);if(!name){$('#tgName').focus();return}
+  const b={id:'b'+Date.now().toString(36),name,keys:tgCur?[tgCur]:[]};TOGO.push(b);$('#tgName').value='';toast(tgCur?'Saved to '+name:'Board created');tgChanged();if(!tgCur)closeSheet($('#togoSheet'))});
+$('#pEdit').onclick=()=>{if(!ME){show('auth');return}show('editprofile')};
+$('#pShare').onclick=async()=>{const u=MYPROFILE&&MYPROFILE.username;if(!u){toast('Log in to share your profile');return}
+  const url=webLink('n',u);try{if(navigator.share){await navigator.share({title:'My haunts',url});return}await navigator.clipboard.writeText(url);toast('Profile link copied')}catch(_){}};
+{const _s=show;show=function(id,push){const r=_s(id,push);if(id==='feed')renderFeed();if(id==='profile'){renderTogo();$('#ptN2').textContent=tgCount()||''}return r}}
+{const _l=loadRemote;loadRemote=async function(){try{await _l()}finally{renderFeed();renderTogo();$('#ptN2').textContent=tgCount()||''}}}
+{const _m=renderMyList;renderMyList=function(){_m();$('#ptN1').textContent=MY.filter(k=>PLACES[k]).length||''}}
+{const _u=updateStats;updateStats=function(){_u();try{const n=myCountries().length;$('#pMapTx').textContent=n?`${n} ${n===1?'country':'countries'} · map`:'My map'}catch(_){}}}
 </script>
 </body>
 </html>
