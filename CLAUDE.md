@@ -62,6 +62,12 @@ MVP navigation (decided with Sofia 2026-11-26, based on her UX research): **Expl
 - Photos compressed before upload: long side 1600px, JPEG stepped down to stay ≤ ~450 KB.
 - `supabase/RESET_all_data.sql` wipes all data + photos (Sofia runs manually) — then delete users in Auth.
 
+## Website (public pages, 2026-12-11)
+- `u/index.html` + `u/site.js`: public profile `u/?n=username` and haunt page `u/?h=<place id>`, live from the same Supabase (anon read), app style (fonts from ../fonts, moss accent). Profile: cover from own photos, avatar, taste, bio, socials, stats (countries · haunts · cities), tabs Haunts / Countries. Haunt: photo, author, opinion quote, tags, Where + open in Maps, Save in haunts (→ app `?place=ID`, opens the place after login via sessionStorage), Directions, Copy link, More from @user.
+- Pretty link `/places-app/@username` → `404.html` redirects to `u/?n=`. Link previews are generic (client-side rendering); a small server for OG tags/SEO later. Own domain later (e.g. haunts.app).
+- App: Share on place card / long-press share → haunt web link; tapping @handle pill on Profile shares the profile link.
+- Lists/guides on the website wait until lists exist in the app (mockup artifact https://claude.ai/artifact/7sFJvyttr1TKgwzzriZdMk).
+
 ## Naming
 - Stories = **Postcards** (24h), Reels = **Scenes**. Proposed by Claude, Sofia hasn't objected; alternatives offered: Glimpses/Moments, Walks.
 
@@ -91,6 +97,7 @@ MVP navigation (decided with Sofia 2026-11-26, based on her UX research): **Expl
 - Launch audience (Russian-speaking nomads vs international); check Fraunces Cyrillic before a Russian version.
 
 ## Changelog
+- 2026-12-11 — Website live: public profile + haunt pages in /u/ (real data), @username pretty links, app share buttons give web links, ?place= deep link.
 - 2026-12-11 — Place search on Add place (OSM now, Google when key added), Directions sheet + Share + address on place card, stronger photo compression, demo places hidden (start from zero), 005 SQL + reset SQL.
 - 2026-11-25 — Prototype screens (swipe, explore, place, collection, match, paywall, profile) as single HTML; published to GitHub Pages.
 - 2026-11-25 — Profile handle @sonyaromm + Instagram/Telegram links; avatar; add-place on phone (IndexedDB).

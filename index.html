@@ -1037,6 +1037,7 @@ async function loadRemote(){
   data.forEach(r=>{const p=remoteToPlace(r);PLACES['r'+r.id]=p;if(p.mine)remoteMine.push('r'+r.id)});
   MY=[...remoteMine,...MY.filter(k=>k.startsWith('u'))];
   renderExplore();renderPT(0);renderProfileHead();
+  openPendingPlace();
 }
 async function loadProfile(){
   if(!sb||!ME){MYPROFILE=null;renderProfileHead();return}
@@ -1557,7 +1558,7 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('[data-qa]');if(!b)return;const k=b.dataset.k,p=PLACES[k];$('#qa').style.display='none';
   if(b.dataset.qa==='open')openPlace(k);
   if(b.dataset.qa==='map'){mapMode=p.mine?'places':'all';stack=['map'];show('map',false);setTimeout(()=>{if(MAP)MAP.setView([p.lat,p.lng],16)},500)}
-  if(b.dataset.qa==='share'){const url=location.origin+location.pathname;const text=`${p.name.replace(/&[^;]+;/g,'')} — on haunts`;
+  if(b.dataset.qa==='share'){const url=p.rid!=null?webLink('h',p.rid):location.origin+location.pathname;const text=`${p.name.replace(/&[^;]+;/g,'')} — on haunts`;
     if(navigator.share)navigator.share({title:'haunts',text,url}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(text+' '+url);toast('Link copied')}}
 });
 
@@ -1766,9 +1767,18 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-dirclose]')){cl
   if(d.dataset.dir==='copy'){(navigator.clipboard?navigator.clipboard.writeText(addr):Promise.reject()).then(()=>toast('Address copied'),()=>toast(addr))}
   closeSheet($('#dirSheet'))});
 $('#plAddr').onclick=()=>{const {addr}=dirTarget();(navigator.clipboard?navigator.clipboard.writeText(addr):Promise.reject()).then(()=>toast('Address copied'),()=>toast(addr))};
-$('#plShare').onclick=async()=>{const {nm,addr}=dirTarget();const url=location.origin+location.pathname;
+$('#plShare').onclick=async()=>{const {p,nm,addr}=dirTarget();const url=p.rid!=null?webLink('h',p.rid):location.origin+location.pathname;
   try{if(navigator.share){await navigator.share({title:nm,text:`${nm} — ${addr}`,url});return}await navigator.clipboard.writeText(`${nm} — ${addr} ${url}`);toast('Copied to share')}catch(_){}};
 {const _op=openPlace;openPlace=function(k){_op(k);const p=PLACES[k]||{};const a=p.address;$('#plAddr').style.display=a?'flex':'none';if(a)$('#plAddrT').textContent=a}}
+
+/* website links: public profile / haunt pages live in /u/ (same Supabase data) */
+function webLink(kind,v){return new URL('u/',location.origin+location.pathname).href+'?'+kind+'='+encodeURIComponent(v)}
+{const pp=new URLSearchParams(location.search).get('place');if(pp&&/^[\w-]{1,40}$/.test(pp)){try{sessionStorage.setItem('pendingPlace',pp)}catch(_){}history.replaceState(null,'',location.pathname)}}
+function openPendingPlace(){let id=null;try{id=sessionStorage.getItem('pendingPlace')}catch(_){}if(!id||!ME)return;
+  const k='r'+id;if(PLACES[k]){try{sessionStorage.removeItem('pendingPlace')}catch(_){}openPlace(k)}}
+$('#pHandle').style.cursor='pointer';
+$('#pHandle').addEventListener('click',async()=>{const u=MYPROFILE&&MYPROFILE.username;if(!u){toast('Log in to share your profile');return}
+  const url=webLink('n',u);try{if(navigator.share){await navigator.share({title:'My haunts',url});return}await navigator.clipboard.writeText(url);toast('Profile link copied')}catch(_){}});
 </script>
 </body>
 </html>

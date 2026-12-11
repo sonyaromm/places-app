@@ -1,0 +1,6 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>haunts</title>
+<script>
+// pretty links: /places-app/@username → public profile page
+(function(){var m=location.pathname.match(/^(\/places-app)?\/@([\w.]{1,40})\/?$/);var base=(location.pathname.indexOf('/places-app')===0?'/places-app':'');
+location.replace(m?base+'/u/?n='+encodeURIComponent(m[2]):base+'/');})();
+</script></head><body></body></html>

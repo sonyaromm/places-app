@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>haunts</title>
+<meta name="description" content="A diary of places — what they really feel like, who they’re for, when to go">
+<meta property="og:title" content="haunts"><meta property="og:description" content="We bring together more than places">
+<meta property="og:image" content="https://sonyaromm.github.io/places-app/img/brand/icon-v3-512.png">
+<link rel="icon" href="../img/brand/icon-v3-192.png"><link rel="apple-touch-icon" href="../img/brand/icon-v3-180.png">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+@font-face{font-family:'Albert Sans';font-weight:300;font-display:swap;src:url(../fonts/albert-sans-latin-300-normal.woff2) format('woff2')}
+@font-face{font-family:'Albert Sans';font-weight:400;font-display:swap;src:url(../fonts/albert-sans-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Albert Sans';font-weight:500;font-display:swap;src:url(../fonts/albert-sans-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Albert Sans';font-weight:600;font-display:swap;src:url(../fonts/albert-sans-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Newsreader;font-style:italic;font-weight:400;font-display:swap;src:url(../fonts/newsreader-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:Caveat;font-weight:500;font-display:swap;src:url(../fonts/caveat-latin-500-normal.woff2) format('woff2')}
+
+/* VOICE: a travel diary someone lets you read — calm, personal, editorial
+   IDEA: the web edition of a haunts diary; profile = the cover, guide = an article, haunt = one photo story
+   PICTURE: film photos of the places, large; one polaroid collage on the guide cover
+   COLOUR and TYPE: white + graphite #111216, moss accent only on actions; Albert Sans light titles, Newsreader italic, Caveat for handwritten notes
+   LAYOUT: max 1180px; stacks to one column under 760px */
+:root{color-scheme:light;--ink:#111216;--ink2:#56545C;--mut:#75737B;--line:rgba(17,18,22,.1);--surf:#F4F3F1;
+--moss:radial-gradient(60% 50% at 15% 15%,#9AAA80 0%,#9AAA8000 70%),radial-gradient(55% 60% at 85% 40%,#26321E 0%,#26321E00 75%),linear-gradient(170deg,#7D9065 0%,#56683F 45%,#3D4729 75%,#6E7F4E 100%)}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 'Albert Sans',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+.it{font-family:Newsreader,Georgia,serif;font-style:italic;font-weight:400}
+.hand{font-family:Caveat,cursive;font-weight:500}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,18px)}
+.caps{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:600}
+.mut{color:var(--mut)}
+.btn{height:46px;padding:0 20px;border-radius:23px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:15px;transition:transform .12s}
+.btn:active{transform:scale(.97)}.btn.moss{background:var(--moss);color:#fff}.btn.dark{background:var(--ink);color:#fff}.btn.line{border:1px solid rgba(17,18,22,.18)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid #4E6038;outline-offset:3px}
+.tag{font-size:12px;font-weight:600;padding:5px 11px;border-radius:13px;border:1px solid rgba(17,18,22,.15);white-space:nowrap}
+.i{background-size:cover;background-position:center}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+nav .wrap{height:64px;display:flex;align-items:center;gap:18px}
+nav .links{display:flex;gap:4px;margin-left:12px}
+nav .links a{height:36px;padding:0 14px;border-radius:18px;display:flex;align-items:center;font-size:14px;font-weight:500;color:var(--ink2)}
+nav .links a.on{background:var(--surf);color:var(--ink)}
+.demo{margin-left:auto}
+/* profile */
+.cover{height:clamp(200px,30vw,340px);display:grid;grid-template-columns:2fr 1fr 1fr;gap:3px}
+.head{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:end;margin-top:-56px}.head .nm{padding-bottom:6px}
+.ava{width:120px;height:120px;border-radius:60px;border:5px solid #fff;object-fit:cover;background:#ddd}
+.name{font-size:clamp(32px,4vw,46px);font-weight:300;letter-spacing:-.025em;line-height:1.05;margin:0}
+.stats{display:flex;gap:28px;margin:20px 0 6px;flex-wrap:wrap}.stats b{display:block;font-size:28px;font-weight:300;line-height:1}.stats span{font-size:12px;color:var(--mut)}
+.socials{display:flex;gap:8px;margin-top:12px}.socials a{height:34px;padding:0 12px;border-radius:17px;border:1px solid rgba(17,18,22,.15);font-size:13px;font-weight:600;display:inline-flex;align-items:center}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin:32px 0 24px;overflow-x:auto}
+.tabs button{height:46px;padding:0 4px;margin-right:22px;font-weight:500;color:var(--mut);border-bottom:2px solid transparent}
+.tabs button.on{color:var(--ink);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.hc{display:block;text-align:left}
+.hc .ph{aspect-ratio:4/5;border-radius:20px;overflow:hidden;position:relative}
+.hc .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,18,22,.15),transparent 30%)}
+.gp{position:absolute;z-index:1;height:28px;padding:0 10px;border-radius:14px;background:rgba(17,18,22,.4);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:5px}
+.hc h3{font-size:21px;font-weight:300;margin:12px 0 2px;letter-spacing:-.01em}
+.hc .q{font-family:Caveat,cursive;font-size:19px;line-height:1.1;color:var(--ink2)}
+.lists{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.lc{display:block;border-radius:22px;overflow:hidden;background:var(--surf)}
+.lc .m{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:2px;height:200px}
+.lc .m div:first-child{grid-row:span 2}
+.lc .tx{padding:14px 16px 16px}
+.lock{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:#4E6038}
+/* guide */
+.ghero{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,4vw,60px);align-items:center;padding:clamp(28px,5vw,64px) 0}
+.gt{font-size:clamp(38px,5vw,56px);font-weight:300;letter-spacing:-.03em;line-height:1.02;margin:12px 0 16px;text-wrap:balance}
+.collage{position:relative;height:clamp(300px,36vw,440px)}
+.pol{position:absolute;background:#fff;padding:9px 9px 34px;box-shadow:0 16px 34px rgba(17,18,22,.22)}
+.pol div{background-size:cover;background-position:center;width:100%;height:100%}
+.pol span{position:absolute;left:11px;bottom:6px;font-family:Caveat,cursive;font-size:19px}
+.toc{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.stop{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(20px,4vw,52px);padding:clamp(28px,4vw,48px) 0;border-top:1px solid var(--line);align-items:start}
+.stop .num{font-size:13px;font-weight:600;color:#4E6038;letter-spacing:.12em}
+.stop h2{font-size:clamp(28px,3vw,36px);font-weight:300;letter-spacing:-.02em;line-height:1.08;margin:8px 0 12px}
+.quote{font-family:Newsreader,serif;font-style:italic;font-size:21px;line-height:1.4;margin:0 0 16px}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px;margin-top:16px}.meta dt{color:var(--mut)}.meta dd{margin:0}
+.locked{position:relative;border-top:1px solid var(--line);padding:40px 0;text-align:center}
+.locked .blur{display:flex;gap:14px;justify-content:center;filter:blur(8px);opacity:.6;margin-bottom:-120px}
+.locked .blur div{width:200px;height:150px;border-radius:16px}
+.paywall{position:relative;max-width:460px;margin:0 auto;background:#fff;border-radius:24px;padding:26px;box-shadow:0 20px 50px rgba(17,18,22,.14)}
+/* carousel */
+.car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:20px}.car::-webkit-scrollbar{display:none}
+.car>div{flex:none;width:100%;aspect-ratio:4/5;scroll-snap-align:start;position:relative;background:#fff;overflow:hidden}
+.carw{position:relative}
+.arr{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:21px;background:rgba(255,255,255,.92);box-shadow:0 4px 14px rgba(0,0,0,.15);font-size:18px;display:flex;align-items:center;justify-content:center;z-index:2}
+.arr.l{left:12px}.arr.r{right:12px}
+.dots{display:flex;justify-content:center;gap:5px;margin-top:10px}.dots i{width:6px;height:6px;border-radius:3px;background:#ccc;transition:all .2s}.dots i.on{width:18px;background:var(--ink)}
+.cap{font-size:11px;color:var(--ink2)}
+/* haunt page */
+.hp{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,4vw,60px);padding:clamp(24px,4vw,48px) 0;align-items:start}
+.author{display:flex;align-items:center;gap:12px}.author img{width:44px;height:44px;border-radius:22px;object-fit:cover}
+.cta{background:#111216;color:#fff;border-radius:28px;padding:clamp(28px,4vw,48px);display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;margin:48px 0}
+.cta h2{font-size:clamp(28px,3.4vw,40px);font-weight:300;letter-spacing:-.02em;line-height:1.05;margin:0 0 8px}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mut);font-size:14px}
+footer .wrap{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.view{display:none}.view.on{display:block;animation:fade .4s}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+@media(max-width:760px){
+ nav .links{display:none}.demo{display:none}
+ .cover{grid-template-columns:1fr 1fr}.cover div:last-child{display:none}
+ .head{grid-template-columns:1fr;gap:10px;margin-top:-48px}.head .nm{padding:0}
+ .ava{width:96px;height:96px}
+ .ghero,.stop,.hp{grid-template-columns:1fr}
+ .cta{grid-template-columns:1fr}
+ .stop .carw{order:-1}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.cover .i{background-color:#E9E7E2}
+.nophoto{background:var(--moss)!important}
+.state{min-height:60vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:40px 20px}
+.state h1{font-size:clamp(30px,4vw,42px);font-weight:300;letter-spacing:-.02em;margin:0}
+.sk{background:linear-gradient(90deg,#F1F0EE,#F7F6F4,#F1F0EE);background-size:200% 100%;animation:sk 1.2s infinite}
+@keyframes sk{to{background-position:-200% 0}}
+.hero1{aspect-ratio:4/5;border-radius:20px;background-size:cover;background-position:center;position:relative;overflow:hidden}
+.empty{color:var(--mut);padding:30px 0}
+</style></head><body>
+<nav><div class="wrap">
+ <a href="../"><img src="../img/brand/wordmark-graphite.png" alt="haunts" style="height:26px;display:block"></a>
+ <span class="demo"></span>
+ <a class="btn moss" id="navOpen" href="../" style="margin-left:auto;height:40px;font-size:14px">Open haunts</a>
+</div></nav>
+<div id="root"><div class="state"><div class="sk" style="width:120px;height:120px;border-radius:60px"></div><div class="sk" style="width:220px;height:26px;border-radius:8px"></div></div></div>
+<div class="wrap" id="get"><section class="cta">
+ <div><h2>Keep your own <span class="it">diary of places</span></h2><p style="margin:0;color:rgba(255,255,255,.75)">Save what you love, say what it’s really like, and share it with people who get your vibe</p></div>
+ <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn moss" href="../">Open haunts</a></div></section></div>
+<footer><div class="wrap"><img src="../img/brand/wordmark-graphite.png" alt="haunts" style="height:20px;opacity:.7"><span>we bring together more than places</span><span style="margin-left:auto">© 2026 haunts</span></div></footer>
+<div id="toast" style="position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:#111216;color:#fff;padding:12px 18px;border-radius:22px;font-size:14px;opacity:0;transition:all .3s;z-index:50;pointer-events:none"></div>
+<script src="site.js"></script>
+</body></html>
