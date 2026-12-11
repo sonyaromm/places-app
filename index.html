@@ -374,6 +374,11 @@ button:disabled{opacity:.6}
     <div class="mono" id="plMeta"></div>
     <div id="plTags" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px"></div>
   </div>
+  <div class="pad" style="margin-top:14px;display:flex;gap:8px">
+    <button class="btn dark" id="plDir" style="flex:1.4"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" style="margin-right:8px"><path d="M3 11l18-8-8 18-2-8-8-2Z"/></svg>Directions</button>
+    <button class="btn line" id="plShare" style="flex:1">Share</button>
+  </div>
+  <button id="plAddr" style="display:none;margin:10px 20px 0;padding:12px 14px;border-radius:14px;background:#F4F3F1;text-align:left;align-items:center;gap:10px;font-size:13px;color:var(--ink2)"><svg width="18" height="18" viewBox="0 0 24 24" fill="#4E6038" style="flex:none"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5Z"/></svg><span><b id="plAddrT" style="color:var(--ink);font-weight:500;font-size:14px;display:block"></b>tap to copy</span></button>
   <div style="margin:16px 20px 0;padding:14px 16px;border-radius:18px;background:var(--paper2);display:flex;flex-direction:column;gap:12px">
     <div style="display:flex;justify-content:space-between;align-items:baseline">
       <div class="serif it" style="font-size:20px">What it’s really like</div>
@@ -383,8 +388,7 @@ button:disabled{opacity:.6}
   </div>
   <div class="pad" id="plReview" style="margin-top:14px;display:flex;gap:10px;align-items:flex-start"></div>
   <div class="pad" style="margin-top:auto;padding-top:20px;display:flex;gap:10px">
-    <button class="btn dark" style="flex:1" data-toast="Rating by scales opens here">Rate</button>
-    <button class="btn line" id="plSave">Add to collection</button>
+    <button class="btn line" id="plSave" style="flex:1">Add to collection</button>
   </div>
   <button id="plSetLoc" class="btn line" style="display:none;margin:12px 20px 0">Set location on map</button>
   <button id="plDel" class="mono" style="display:none;margin:14px auto 0;padding:12px;color:#D2553A">Delete place</button>
@@ -490,7 +494,13 @@ button:disabled{opacity:.6}
       <svg id="addPhIcon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#56545C" stroke-width="1.5" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
       <span id="addPhText" style="font-size:14px;color:var(--ink2)">Add photo</span>
     </label>
-    <div class="field"><label class="mono" for="addName">Name</label><input class="input" id="addName" placeholder="e.g. Kopi Pagi"></div>
+    <div class="field" style="position:relative"><label class="mono" for="addName">Place</label>
+      <div style="position:relative"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#56545C" stroke-width="2" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);pointer-events:none"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input class="input" id="addName" placeholder="Search a café, beach, spot…" autocomplete="off" style="padding-left:42px"></div>
+      <div id="addRes" style="display:none"></div>
+      <div id="addChosen" style="display:none;border-radius:16px;border:1px solid var(--line);overflow:hidden;margin-top:4px">
+        <div id="addMini" style="height:130px;background:#ECE8E0"></div>
+        <div style="padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px"><div style="min-width:0"><div id="acName" style="font-weight:600;font-size:16px"></div><div id="acAddr" style="font-size:13px;color:var(--muted);margin-top:2px"></div></div><button id="acChange" style="font-weight:600;font-size:14px;color:#4E6038;height:44px;padding:0 4px;flex:none">Change</button></div>
+      </div></div>
     <div class="field"><label class="mono" for="addCity">City or area</label><input class="input" id="addCity" placeholder="Canggu, Bali"></div>
     <div class="field"><label class="mono" for="addNote">What’s great here</label><textarea class="input" id="addNote" rows="3" placeholder="What to order, when to go, what makes it special" style="resize:none"></textarea></div>
     <div class="field"><div class="mono">Rating</div><div id="addStars" style="display:flex;gap:2px"></div></div>
@@ -709,6 +719,16 @@ button:disabled{opacity:.6}
   </div>
 </div>
 
+<div id="dirSheet" style="position:absolute;inset:0;z-index:40;display:none">
+  <div data-dirclose style="position:absolute;inset:0;background:rgba(15,17,15,.45)"></div>
+  <div class="sheet-panel" style="position:absolute;left:12px;right:12px;bottom:calc(12px + var(--bot));background:var(--paper);border-radius:28px;padding:10px 10px 6px;display:flex;flex-direction:column"><div style="width:40px;height:5px;border-radius:3px;background:var(--line);margin:2px auto 8px"></div>
+    <div style="font-weight:600;font-size:15px;padding:2px 12px 6px">Open in</div>
+    <button class="row" style="border:0;padding:12px" data-dir="google"><span style="width:40px;height:40px;border-radius:12px;background:#EEF3FD;display:grid;place-items:center;flex:none"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Z" fill="#EA4335"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg></span><span style="font-size:17px">Google Maps</span></button>
+    <button class="row" style="padding:12px" data-dir="apple"><span style="width:40px;height:40px;border-radius:12px;background:#F4F3F1;display:grid;place-items:center;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111216" stroke-width="2" stroke-linejoin="round"><path d="M3 11l18-8-8 18-2-8-8-2Z"/></svg></span><span style="font-size:17px">Apple Maps</span></button>
+    <button class="row" style="padding:12px" data-dir="copy"><span style="width:40px;height:40px;border-radius:12px;background:#F4F3F1;display:grid;place-items:center;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111216" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V6a2 2 0 0 1 2-2h10"/></svg></span><span style="font-size:17px">Copy address</span></button>
+  </div>
+</div>
+
 <!-- postcard viewer -->
 <div id="pcView" style="position:absolute;inset:0;z-index:50;background:#0f110f;display:none;color:#F5F1EC">
   <div id="pcMedia" style="position:absolute;inset:0"></div>
@@ -778,6 +798,8 @@ const PLACES={
     has:['bakery','decaf','breakfast','staff'],tags:'Pain au chocolat · oat decaf',
     bars:[['Quiet',3,'cozy buzz'],['Staff',5,'all smiles'],['Pastry',5,'fresh every morning']],labels:[['Great pastry',22],['Decaf',7]]}
 };
+/* demo places: kept for hidden screens, not shown in Explore / Map (start from zero) */
+const SHOW_DEMO=new URLSearchParams(location.search).has('demo');Object.values(PLACES).forEach(p=>p.demo=true);
 const DECK=['single','kopi','amed','slow','bowl','crumb'];
 
 /* ---------- navigation ---------- */
@@ -860,13 +882,13 @@ function chips(el,list){el.innerHTML=list.map(([k,l])=>`<button class="chip ${on
 function renderExplore(){
   chips($('#chipsNeed'),NEEDS);chips($('#chipsVibe'),VIBES);
   const q=$('#q').value.trim().toLowerCase();
-  const res=Object.entries(PLACES).filter(([k,p])=>[...on].every(t=>p.has.includes(t))&&(!q||(p.name+p.tags).toLowerCase().includes(q))).sort((a,b)=>tasteScore(b[1])-tasteScore(a[1]));
+  const res=Object.entries(PLACES).filter(([k,p])=>(SHOW_DEMO||!p.demo)&&[...on].every(t=>p.has.includes(t))&&(!q||(p.name+p.tags).toLowerCase().includes(q))).sort((a,b)=>tasteScore(b[1])-tasteScore(a[1]));
   $('#exCount').textContent=res.length+' places';
   $('#exList').innerHTML=res.length?res.map(([k,p])=>pcardHTML(k,p)).join('')
     :`<div style="padding:32px 8px;border-top:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center">
       <svg width="44" height="56" viewBox="0 0 36 48" aria-hidden="true"><path d="M18 2C9.7 2 3 8.6 3 16.9 3 28 18 46 18 46s15-18 15-29.1C33 8.6 26.3 2 18 2z" fill="none" stroke="#8E8B93" stroke-width="2"/><circle cx="18" cy="17" r="5.5" fill="none" stroke="#8E8B93" stroke-width="2"/></svg>
-      <div class="serif" style="font-size:24px">No haunts ${q?'for “'+esc(q)+'”':'with these filters'}</div>
-      <div style="font-size:15px;color:var(--ink2);max-width:280px">${q?'Check the spelling or try a broader word like “coffee” or “sunset”':'Try removing a filter or two'}</div>
+      <div class="serif" style="font-size:24px">${q?'No haunts for “'+esc(q)+'”':on.size?'No haunts with these filters':'No haunts <span class="it">yet</span>'}</div>
+      <div style="font-size:15px;color:var(--ink2);max-width:280px">${q?'Check the spelling or try a broader word like “coffee” or “sunset”':on.size?'Try removing a filter or two':'Be the first — add a place you love and it shows up here'}</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:6px">${q?'<button class="chip" data-clearq>Clear search</button>':''}${on.size?'<button class="chip" data-clearf>Clear filters</button>':''}<button class="chip on" data-go="add">+ Add a place</button></div>
     </div>`;
 }
@@ -942,7 +964,7 @@ async function loadMine(){
   renderExplore();renderPT(0);
 }
 let add={photo:null,rating:0,tags:new Set()};
-function resetAdd(){add={photo:null,rating:0,tags:new Set()};['addName','addCity','addNote'].forEach(i=>$('#'+i).value='');$('#addFile').value='';
+function resetAdd(){add={photo:null,rating:0,tags:new Set()};if(window.clearPick)clearPick();['addName','addCity','addNote'].forEach(i=>$('#'+i).value='');$('#addFile').value='';
   $('#addPhoto').style.backgroundImage='';$('#addPhIcon').style.display='';$('#addPhText').style.display='';renderAddUI()}
 function renderAddUI(){
   $('#addStars').innerHTML=[1,2,3,4,5].map(i=>`<button class="star ${i<=add.rating?'on':''}" data-star="${i}" aria-label="${i} of 5">★</button>`).join('');
@@ -952,8 +974,10 @@ document.addEventListener('click',e=>{
   const st=e.target.closest('[data-star]');if(st){add.rating=+st.dataset.star;renderAddUI();return}
   const tg=e.target.closest('[data-addtag]');if(tg){const k=tg.dataset.addtag;add.tags.has(k)?add.tags.delete(k):add.tags.add(k);renderAddUI()}
 });
-function compress(file){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const m=1200,k=Math.min(1,m/Math.max(img.width,img.height));const c=document.createElement('canvas');
-  c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.8))};img.onerror=rej;img.src=URL.createObjectURL(file)})}
+/* photo compression before upload: long side 1600px, JPEG, stepped quality so a photo stays under ~450 KB */
+function compress(file,max=1600,limit=450e3){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement('canvas');
+  c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(img.src);
+  let q=.82,out=c.toDataURL('image/jpeg',q);while(out.length*.75>limit&&q>.5){q-=.08;out=c.toDataURL('image/jpeg',q)}res(out)};img.onerror=rej;img.src=URL.createObjectURL(file)})}
 $('#addFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;
   try{add.photo=await compress(f);$('#addPhoto').style.backgroundImage=`url(${add.photo})`;$('#addPhIcon').style.display='none';$('#addPhText').style.display='none'}catch(_){toast('Couldn’t open the photo')}});
 $('#addSave').onclick=async()=>{
@@ -1001,7 +1025,7 @@ function remoteToPlace(r){
   const safeUrl=u=>u&&/^https:\/\/uaorlwqiarejbemexhte\.supabase\.co\/storage\/v1\/object\/public\/photos\/[\w\-\/.%]+$/.test(u)?u:null;
   const o={id:'r'+r.id,name:esc(r.name),city:esc(r.city),note:esc(r.note),rating:Number(r.rating)||0,tags:(r.tags||[]).map(esc),photo:safeUrl(r.photo_url),date:new Date(r.created_at).getTime()};
   const p=toPlace(o);p.remote=true;p.rid=r.id;p.city=r.city;p.photoUrl=r.photo_url;
-  p.mine=!!(ME&&r.user_id===ME.id);p.lat=typeof r.lat==='number'?r.lat:null;p.lng=typeof r.lng==='number'?r.lng:null;p.country=/^[A-Z]{2}$/.test(r.country||'')?r.country:null;p.author='@'+esc((r.profiles&&r.profiles.username)||'guest');
+  p.mine=!!(ME&&r.user_id===ME.id);p.lat=typeof r.lat==='number'?r.lat:null;p.lng=typeof r.lng==='number'?r.lng:null;p.country=/^[A-Z]{2}$/.test(r.country||'')?r.country:null;p.author='@'+esc((r.profiles&&r.profiles.username)||'guest');p.address=r.address||null;p.gid=/^[\w-]{10,200}$/.test(r.gplace_id||'')?r.gplace_id:null;
   return p;
 }
 async function loadRemote(){
@@ -1092,7 +1116,9 @@ $('#addSave').onclick=async()=>{
   $('#addSave').disabled=true;$('#addSave').textContent='Publishing…';
   try{
     const photo_url=add.photo?await uploadPhoto(add.photo,'place'):null;
-    const {error}=await sb.from('places').insert({user_id:ME.id,name,city:$('#addCity').value.trim()||null,note:$('#addNote').value.trim()||null,rating:add.rating||null,tags:[...add.tags],photo_url,...(add.lat!=null?{lat:add.lat,lng:add.lng,country:add.country||null}:{})});
+    const row={user_id:ME.id,name,city:$('#addCity').value.trim()||null,note:$('#addNote').value.trim()||null,rating:add.rating||null,tags:[...add.tags],photo_url,...(add.lat!=null?{lat:add.lat,lng:add.lng,country:add.country||null}:{})};
+    let {error}=await sb.from('places').insert({...row,...(add.address?{address:add.address}:{}),...(add.gid?{gplace_id:add.gid}:{})});
+    if(error&&/address|gplace_id|column/i.test(error.message||''))({error}=await sb.from('places').insert(row)); // 005 not run yet
     if(error)throw error;
     await loadRemote();stack=['profile'];show('profile',false);renderPT(1);toast('Place published');
   }catch(e){console.warn(e);toast(niceErr(e))}
@@ -1429,7 +1455,7 @@ async function openMap(){
   if(placeLayer)placeLayer.remove();placeLayer=L.layerGroup().addTo(MAP);
   const pts=[];
   const q=($('#q').value||'').trim().toLowerCase();
-  const src=mapMode==='places'?myPlaces():mapMode==='all'?Object.entries(PLACES).filter(([k,p])=>[...on].every(t=>(p.has||[]).includes(t))&&(!q||(p.name+p.tags).toLowerCase().includes(q))):[];
+  const src=mapMode==='places'?myPlaces():mapMode==='all'?Object.entries(PLACES).filter(([k,p])=>(SHOW_DEMO||!p.demo)&&[...on].every(t=>(p.has||[]).includes(t))&&(!q||(p.name+p.tags).toLowerCase().includes(q))):[];
   src.forEach(([k,p])=>{if(p.lat==null)return;pts.push([p.lat,p.lng]);
     L.circleMarker([p.lat,p.lng],{radius:9,color:'#F5F1EC',weight:3,fillColor:'#111216',fillOpacity:1}).bindPopup(`<button data-place="${k}" style="font:inherit;text-align:left;display:flex;gap:10px;align-items:center;min-width:200px"><span style="width:52px;height:52px;border-radius:10px;flex:none;background:${p.bg}"></span><span><b class="serif" style="font-size:18px;font-weight:400">${p.name}</b><br><span style="font-size:13px;color:#56545C">${p.tag} · ★ ${p.rating}</span><br><span style="font-size:12px;font-weight:600">Open →</span></span></button>`,{closeButton:false}).addTo(placeLayer)});
   if(mapMode!=='countries'&&pts.length)MAP.fitBounds(pts,{padding:[70,70],maxZoom:15});else if(mapMode==='countries'){const vis=GEO.features.filter(f=>cs.has(f.properties.a2));if(vis.length)MAP.fitBounds(L.geoJSON({type:'FeatureCollection',features:vis}).getBounds(),{padding:[40,90]});else MAP.setView([20,20],1.5)}
@@ -1681,6 +1707,68 @@ function pcardHTML(k,p){
 renderExplore();
 /* profile cover = latest own photo if any */
 const _rph4=renderProfileHead;renderProfileHead=function(){_rph4();try{const k=MY.find(k=>PLACES[k]&&String(PLACES[k].bg).startsWith('url('));if(k)$('#pCover').style.backgroundImage=PLACES[k].bg.split(' ')[0]}catch(_){}};
+
+/* ===== place search (Google Places if a key is set, otherwise free OpenStreetMap search) + directions ===== */
+const GMAPS_KEY=''; // Google Maps Platform key, restricted to sonyaromm.github.io — empty = OpenStreetMap (Photon)
+let srchT=null,srchN=0,gSess=null,miniMap=null,miniPin=null;
+const uuid=()=>crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random();
+function biasLL(){if(add.lat!=null)return[add.lat,add.lng];if(MYPROFILE&&typeof MYPROFILE.home_lat==='number')return[MYPROFILE.home_lat,MYPROFILE.home_lng];return null}
+async function searchPlaces(q){const b=biasLL();
+  if(GMAPS_KEY){gSess=gSess||uuid();
+    const r=await fetch('https://places.googleapis.com/v1/places:autocomplete',{method:'POST',headers:{'Content-Type':'application/json','X-Goog-Api-Key':GMAPS_KEY},
+      body:JSON.stringify({input:q,sessionToken:gSess,languageCode:'en',...(b?{locationBias:{circle:{center:{latitude:b[0],longitude:b[1]},radius:30000}}}:{})})});
+    const j=await r.json();return (j.suggestions||[]).filter(s=>s.placePrediction).slice(0,6).map(s=>{const p=s.placePrediction;return{gid:p.placeId,name:p.structuredFormat?.mainText?.text||p.text?.text||'',addr:p.structuredFormat?.secondaryText?.text||''}})}
+  const r=await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=6&lang=en${b?`&lat=${b[0]}&lon=${b[1]}`:''}`);
+  const j=await r.json();return (j.features||[]).map(f=>{const p=f.properties||{},c=f.geometry&&f.geometry.coordinates;const city=p.city||p.district||p.county||p.state||'';
+    return{name:p.name||[p.street,p.housenumber].filter(Boolean).join(' '),addr:[[p.street,p.housenumber].filter(Boolean).join(' '),city,p.country].filter(Boolean).join(', '),city:[city,p.state&&p.state!==city?p.state:''].filter(Boolean).join(', '),
+      lat:c?c[1]:null,lng:c?c[0]:null,cc:(p.countrycode||'').toUpperCase()}}).filter(x=>x.name&&x.lat!=null)}
+async function gDetails(id){const r=await fetch(`https://places.googleapis.com/v1/places/${encodeURIComponent(id)}?languageCode=en&sessionToken=${gSess||''}`,{headers:{'X-Goog-Api-Key':GMAPS_KEY,'X-Goog-FieldMask':'displayName,formattedAddress,location,addressComponents'}});
+  const j=await r.json();gSess=null;const comp=t=>(j.addressComponents||[]).find(a=>(a.types||[]).includes(t));
+  const city=(comp('locality')||comp('administrative_area_level_2')||{}).longText||'',st=(comp('administrative_area_level_1')||{}).longText||'';
+  return{name:j.displayName?.text,addr:j.formattedAddress||'',city:[city,st&&st!==city?st:''].filter(Boolean).join(', '),lat:j.location?.latitude,lng:j.location?.longitude,cc:((comp('country')||{}).shortText||'').toUpperCase()}}
+let RES=[];
+function renderRes(list,q){const box=$('#addRes');RES=list;
+  if(!q){box.style.display='none';return}
+  const hl=n=>{const i=n.toLowerCase().indexOf(q.toLowerCase());return i<0?esc(n):esc(n.slice(0,i))+'<b>'+esc(n.slice(i,i+q.length))+'</b>'+esc(n.slice(i+q.length))};
+  box.style.display='block';
+  box.innerHTML=(list.length?list.map((x,i)=>`<button data-pick="${i}" style="display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:11px 4px;border-bottom:1px solid var(--line)"><span style="width:34px;height:34px;border-radius:17px;background:#F4F3F1;display:grid;place-items:center;flex:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="${i?'#75737B':'#4E6038'}"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5Z"/></svg></span><span style="min-width:0"><span style="display:block;font-size:16px;font-weight:400">${hl(x.name)}</span><span style="display:block;font-size:13px;color:var(--muted);margin-top:2px">${esc(x.addr)}</span></span></button>`).join('')
+    :`<div style="padding:12px 4px;font-size:14px;color:var(--ink2)">Nothing found for “${esc(q)}”</div>`)+
+    `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 4px 0;font-size:12px;color:var(--muted)"><button data-manual style="font-size:14px;color:var(--ink2);height:40px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(0,0,0,.25)">Add it by hand</button><span>${GMAPS_KEY?'powered by <b style="font-weight:500;color:#5f6368">Google</b>':'© OpenStreetMap'}</span></div>`}
+$('#addName').addEventListener('input',e=>{if(add.picked){add.picked=false}const q=e.target.value.trim();clearTimeout(srchT);
+  if(q.length<2){renderRes([],'');return}
+  srchT=setTimeout(async()=>{const n=++srchN;try{const l=await searchPlaces(q);if(n===srchN&&!add.picked)renderRes(l,q)}catch(_){if(n===srchN)renderRes([],'')}},GMAPS_KEY?250:400)});
+async function pickPlace(x){
+  if(x.gid&&GMAPS_KEY){try{x={...await gDetails(x.gid),gid:x.gid}}catch(_){toast('Couldn’t load this place');return}}
+  add.picked=true;add.address=x.addr||null;add.gid=x.gid||null;
+  $('#addName').value=x.name||$('#addName').value;if(x.city)$('#addCity').value=x.city;
+  renderRes([],'');$('#addName').closest('.field').querySelector('div').style.display='none';
+  $('#acName').textContent=x.name||'';$('#acAddr').textContent=x.addr||'';$('#addChosen').style.display='block';
+  if(x.lat!=null){setAddLoc(x.lat,x.lng);if(/^[A-Z]{2}$/.test(x.cc)){add.country=x.cc;$('#addLocTxt').textContent='📍 '+(x.city||'')+(x.city?' · ':'')+regionName(x.cc)}
+    requestAnimationFrame(()=>{if(!miniMap){miniMap=L.map('addMini',{zoomControl:false,attributionControl:false,dragging:false,scrollWheelZoom:false,doubleClickZoom:false,touchZoom:false,boxZoom:false,keyboard:false});
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19}).addTo(miniMap)}
+      miniMap.invalidateSize();miniMap.setView([x.lat,x.lng],16);
+      const ic=L.divIcon({className:'',iconSize:[30,38],iconAnchor:[15,38],html:'<svg width="30" height="38" viewBox="0 0 30 38"><path d="M15 0C7 0 0 6.5 0 14.5 0 25 15 38 15 38s15-13 15-23.5C30 6.5 23 0 15 0Z" fill="#4E6038"/><circle cx="15" cy="14.5" r="5.5" fill="#fff"/></svg>'});
+      if(miniPin)miniPin.setLatLng([x.lat,x.lng]);else miniPin=L.marker([x.lat,x.lng],{icon:ic,interactive:false}).addTo(miniMap)})}}
+function clearPick(){add.picked=false;add.address=null;add.gid=null;$('#addChosen').style.display='none';renderRes([],'');const w=$('#addName').closest('.field').querySelector('div');if(w)w.style.display=''}
+window.clearPick=clearPick;
+$('#acChange').onclick=()=>{clearPick();add.lat=null;add.lng=null;add.country=null;$('#addLocTxt').textContent='Optional — puts the place on your map';$('#addName').focus();$('#addName').select()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(b){pickPlace(RES[+b.dataset.pick]);return}
+  if(e.target.closest('[data-manual]')){renderRes([],'');$('#addCity').focus()}});
+
+/* directions */
+function dirTarget(){const p=PLACES[curPlace]||{};const nm=String(p.name||'').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&');
+  const city=String(p.city||'').replace(/<[^>]+>/g,'');return{p,nm,addr:p.address||[nm,city].filter(Boolean).join(', ')}}
+$('#plDir').onclick=()=>openSheet($('#dirSheet'));
+document.addEventListener('click',e=>{if(e.target.closest('[data-dirclose]')){closeSheet($('#dirSheet'));return}
+  const d=e.target.closest('[data-dir]');if(!d)return;const {p,nm,addr}=dirTarget();const ll=p.lat!=null?`${p.lat},${p.lng}`:'';
+  if(d.dataset.dir==='google'){const q=p.gid?`${nm}, ${addr}`:(ll||addr);window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}${p.gid?'&query_place_id='+encodeURIComponent(p.gid):''}`,'_blank')}
+  if(d.dataset.dir==='apple')window.open(`https://maps.apple.com/?q=${encodeURIComponent(nm)}${ll?'&ll='+ll:'&address='+encodeURIComponent(addr)}`,'_blank');
+  if(d.dataset.dir==='copy'){(navigator.clipboard?navigator.clipboard.writeText(addr):Promise.reject()).then(()=>toast('Address copied'),()=>toast(addr))}
+  closeSheet($('#dirSheet'))});
+$('#plAddr').onclick=()=>{const {addr}=dirTarget();(navigator.clipboard?navigator.clipboard.writeText(addr):Promise.reject()).then(()=>toast('Address copied'),()=>toast(addr))};
+$('#plShare').onclick=async()=>{const {nm,addr}=dirTarget();const url=location.origin+location.pathname;
+  try{if(navigator.share){await navigator.share({title:nm,text:`${nm} — ${addr}`,url});return}await navigator.clipboard.writeText(`${nm} — ${addr} ${url}`);toast('Copied to share')}catch(_){}};
+{const _op=openPlace;openPlace=function(k){_op(k);const p=PLACES[k]||{};const a=p.address;$('#plAddr').style.display=a?'flex':'none';if(a)$('#plAddrT').textContent=a}}
 </script>
 </body>
 </html>

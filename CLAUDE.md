@@ -55,11 +55,18 @@ MVP navigation (decided with Sofia 2026-11-26, based on her UX research): **Expl
 - `.screen` has z-index:1 so overlays (#qa, sheets, toasts) always sit above screen content like Leaflet panes.
 
 
+## Places search & directions (2026-12-11)
+- Add place: the Place field is a search. `GMAPS_KEY` const in index.html: empty = free OpenStreetMap search (Photon, photon.komoot.io); set = Google Places API (New) autocomplete + details with session tokens, "powered by Google". Picking fills name, city, lat/lng, country, address + mini map (Leaflet); "Add it by hand" fallback.
+- `supabase/005_place_address.sql` adds places.address, places.gplace_id (insert retries without them if not run yet).
+- Place card: Directions (sheet: Google Maps / Apple Maps / Copy address), Share, address row tap-to-copy.
+- Photos compressed before upload: long side 1600px, JPEG stepped down to stay ≤ ~450 KB.
+- `supabase/RESET_all_data.sql` wipes all data + photos (Sofia runs manually) — then delete users in Auth.
+
 ## Naming
 - Stories = **Postcards** (24h), Reels = **Scenes**. Proposed by Claude, Sofia hasn't objected; alternatives offered: Glimpses/Moments, Walks.
 
 ## Still demo / not real yet
-- Demo places have Bali coordinates so the Everyone map isn't empty, and use Sofia's photos (`img/welcome/s*.jpg`) instead of gradients; no "[photo: …]" placeholders anywhere.
+- Demo places are HIDDEN by default since 2026-12-11 (Sofia starts from zero); `?demo` in the URL shows them. Demo places have Bali coordinates so the Everyone map isn't empty, and use Sofia's photos (`img/welcome/s*.jpg`) instead of gradients; no "[photo: …]" placeholders anywhere.
 - Hidden for MVP: Swipe deck, Match, Collections ("Bali, édition 01"), Paywall, Scenes. Still visible demo: demo places (Single Fin, Kopi Pagi, Amed reef, Slow Hours, Green Bowl, Crumb & Co).
 - No payments, no friends/follow graph, no comments/likes yet.
 
@@ -84,6 +91,7 @@ MVP navigation (decided with Sofia 2026-11-26, based on her UX research): **Expl
 - Launch audience (Russian-speaking nomads vs international); check Fraunces Cyrillic before a Russian version.
 
 ## Changelog
+- 2026-12-11 — Place search on Add place (OSM now, Google when key added), Directions sheet + Share + address on place card, stronger photo compression, demo places hidden (start from zero), 005 SQL + reset SQL.
 - 2026-11-25 — Prototype screens (swipe, explore, place, collection, match, paywall, profile) as single HTML; published to GitHub Pages.
 - 2026-11-25 — Profile handle @sonyaromm + Instagram/Telegram links; avatar; add-place on phone (IndexedDB).
 - 2026-11-25 — Supabase: accounts, editable profile, shared places with photos.
