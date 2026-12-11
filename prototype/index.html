@@ -20,7 +20,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .side{max-width:280px;font-size:15px;line-height:1.5;color:#555}.side h1{font-weight:300;font-size:34px;line-height:1.05;margin:0 0 12px;color:var(--ink)}
 .side .it{font-family:Newsreader,Georgia,serif;font-style:italic}.side ol{padding-left:18px}.side button{margin-top:10px;font-size:14px;text-decoration:underline}
 #phone{width:393px;height:852px;border-radius:46px;overflow:hidden;position:relative;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.25),0 0 0 10px #111216;flex:none}
-@media(max-width:600px){.stagewrap{padding:0;display:block}.side{display:none}#phone{width:100vw;height:100dvh;border-radius:0;box-shadow:none}}
+#phone{transform-origin:center center}
+@media(max-width:900px){.side{display:none}.stagewrap{padding:0;height:100dvh;overflow:hidden}}
+@media(max-width:500px){#phone{border-radius:0;box-shadow:none}}
+.stagewrap{min-height:100dvh}
 .scr{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;background:#fff;opacity:0;pointer-events:none;transform:translateX(24px);transition:opacity .35s,transform .35s;scrollbar-width:none}
 .scr::-webkit-scrollbar{display:none}
 .scr.on{opacity:1;pointer-events:auto;transform:none}
@@ -38,7 +41,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .btn.line{background:#fff;color:var(--ink);border:1px solid rgba(17,18,22,.18)}
 .bottom{position:absolute;left:22px;right:22px;bottom:30px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{height:42px;padding:0 16px;border-radius:21px;border:1px solid rgba(17,18,22,.15);font-size:15px;font-weight:500;display:flex;align-items:center;transition:background .15s,color .15s}
+.chip{flex:none;white-space:nowrap;height:42px;padding:0 18px;border-radius:21px;border:1px solid rgba(17,18,22,.15);font-size:15px;font-weight:500;display:flex;align-items:center;transition:background .15s,color .15s}
 .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .opt{display:flex;flex-direction:column;gap:8px}
 .opt button{min-height:52px;border-radius:16px;border:1px solid rgba(17,18,22,.12);padding:12px 16px;text-align:left;font-size:16px;font-weight:500;display:flex;align-items:center;gap:10px;transition:background .15s,color .15s}
@@ -80,8 +83,11 @@ textarea.inp{height:110px;padding:14px 16px;resize:none;line-height:1.4}
 .vcard>*{position:absolute;z-index:1;color:#fff}
 /* tour */
 .tbars{position:absolute;left:20px;right:20px;top:58px;display:flex;gap:5px;z-index:3}.tbars i{flex:1;height:3px;border-radius:2px;background:rgba(17,18,22,.12);overflow:hidden}.tbars b{display:block;height:100%;width:0;background:var(--ink)}
-.tstage{position:absolute;left:0;right:0;top:92px;height:430px}
-.tt{position:absolute;left:24px;right:24px;top:540px}
+.tour{flex-direction:column;padding-top:86px}
+.tstage{position:relative;height:430px;flex:none}
+.tt{padding:6px 24px 0}
+#tour{display:flex;flex-direction:column}#tslides{position:relative;flex:1}
+#tbtn{position:static;padding:12px 22px 30px;margin-top:auto}
 .pf{position:absolute;left:46px;right:46px;top:10px;height:400px;border-radius:26px;background:#fff;box-shadow:0 20px 50px rgba(17,18,22,.14);overflow:hidden}
 .pf .cv{height:96px;background:url(img/f5.jpg) center/cover;transform:translateY(-100%);transition:transform .7s}
 .pf .av{position:absolute;left:18px;top:64px;width:62px;height:62px;border-radius:31px;border:3px solid #fff;background:url(img/avatar.jpg) center/cover;transform:scale(0);transition:transform .5s .5s cubic-bezier(.3,1.6,.5,1)}
@@ -148,6 +154,8 @@ textarea.inp{height:110px;padding:14px 16px;resize:none;line-height:1.4}
 .cat{position:relative;height:170px;border-radius:20px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2px;text-align:left}
 .cat .tx{position:absolute;left:0;right:0;bottom:0;padding:30px 12px 10px;background:linear-gradient(180deg,transparent,rgba(17,18,22,.75));color:#fff}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+
+.foot{position:sticky;bottom:0;padding:14px 22px 30px;background:linear-gradient(rgba(255,255,255,0),#fff 28%);z-index:5;flex:none}
 </style></head><body>
 <div class="stagewrap">
  <div class="side"><h1>haunts <span class="it">prototype</span></h1>
@@ -178,10 +186,10 @@ textarea.inp{height:110px;padding:14px 16px;resize:none;line-height:1.4}
   <div class="bottom"><button class="btn arrow" data-go="q1">Continue</button></div></div></section>
 
  <!-- QUIZ (rendered by script) -->
- <section class="scr" id="quiz"><div class="pad top">
+ <section class="scr" id="quiz" style="display:flex;flex-direction:column"><div class="pad top" style="flex:1">
   <div style="display:flex;align-items:center;gap:12px"><button class="back" id="qback">←</button><div class="bar" id="qbar" style="flex:1"></div><button class="caps" id="qskip" style="padding:10px 0">skip</button></div>
-  <div id="qbody" style="margin-top:22px;padding-bottom:110px"></div></div>
-  <div class="bottom" style="background:linear-gradient(transparent,#fff 30%);padding-top:20px;bottom:0;padding-bottom:30px;left:0;right:0;padding-left:22px;padding-right:22px"><button class="btn arrow" id="qnext">Continue</button></div></section>
+  <div id="qbody" style="margin-top:22px;padding-bottom:16px"></div></div>
+  <div class="foot"><button class="btn arrow" id="qnext">Continue</button></div></section>
 
  <!-- INTERSTITIAL -->
  <section class="scr inter" id="inter"><div class="ph" id="iph"></div>
@@ -200,7 +208,7 @@ textarea.inp{height:110px;padding:14px 16px;resize:none;line-height:1.4}
  <section class="scr" id="tour"><div class="tbars"><i><b></b></i><i><b></b></i><i><b></b></i></div>
   <button class="caps" style="position:absolute;right:20px;top:72px;z-index:3" id="tskip">skip</button>
   <div id="tslides"></div>
-  <div class="bottom" id="tbtn"><button class="btn arrow" id="tnext">Next</button></div></section>
+  <div id="tbtn"><button class="btn arrow" id="tnext">Next</button></div></section>
 
  <!-- EXPLORE -->
  <section class="scr appscr" id="explore"><div class="pad top">
@@ -254,9 +262,10 @@ textarea.inp{height:110px;padding:14px 16px;resize:none;line-height:1.4}
    <div id="pgrid" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"></div></div></section>
 
  <!-- NEW HAUNT: pick photos -->
- <section class="scr" id="newpick"><div class="pad top" style="display:flex;justify-content:space-between;align-items:center"><button class="back" data-go="explore">✕</button><div style="font-weight:600">New haunt</div><button style="font-weight:600;color:#4E6038" id="pickgo">Next</button></div>
+ <section class="scr" id="newpick" style="display:flex;flex-direction:column"><div class="pad top" style="display:flex;justify-content:space-between;align-items:center"><button class="back" data-go="explore">✕</button><div style="font-weight:600">New haunt</div><button style="font-weight:600;color:#4E6038" id="pickgo">Next</button></div>
   <div class="pad" style="margin:12px 0 10px"><div class="sub" style="font-size:14px">Pick up to 10 photos — they become your carousel</div></div>
-  <div class="pick" id="pick"></div></section>
+  <div class="pick" id="pick" style="flex:1"></div>
+  <div class="foot" style="display:flex;flex-direction:column;gap:4px"><button class="btn" id="pickgo2"><span>Next · <span id="pickn">3</span> selected</span></button><button style="height:44px;color:var(--ink2);font-weight:500" id="pickskip">Skip for now</button></div></section>
 
  <!-- NEW HAUNT: layout -->
  <section class="scr" id="newlayout"><div class="pad top" style="display:flex;justify-content:space-between;align-items:center"><button class="back" data-go="newpick">←</button><div style="font-weight:600">Your carousel</div><button style="font-weight:600;color:#4E6038" data-go="newop">Next</button></div>
@@ -265,8 +274,8 @@ textarea.inp{height:110px;padding:14px 16px;resize:none;line-height:1.4}
   <div class="pad"><p class="sub" style="font-size:14px;text-align:center">We laid your photos out like a little magazine. Swipe to see, tap a style to change it</p></div></section>
 
  <!-- NEW HAUNT: opinion -->
- <section class="scr" id="newop"><div class="pad top" style="display:flex;justify-content:space-between;align-items:center"><button class="back" data-go="newlayout">←</button><div style="font-weight:600">Your opinion</div><span style="width:30px"></span></div>
-  <div class="pad" style="padding-bottom:120px">
+ <section class="scr" id="newop" style="display:flex;flex-direction:column"><div class="pad top" style="display:flex;justify-content:space-between;align-items:center"><button class="back" data-go="newlayout">←</button><div style="font-weight:600">Your opinion</div><span style="width:30px"></span></div>
+  <div class="pad" style="padding-bottom:16px;flex:1">
    <div class="field" style="margin-top:12px"><label>Place</label><input class="inp" value="Tea House, Ubud"></div>
    <div class="caps" style="color:var(--mut);margin:18px 0 8px">would you go back?</div>
    <div class="chips" id="goback"><button class="chip on">♥ Yes, it’s my haunt</button><button class="chip">Maybe</button><button class="chip">Once was enough</button></div>
@@ -274,7 +283,7 @@ textarea.inp{height:110px;padding:14px 16px;resize:none;line-height:1.4}
    <div class="caps" style="color:var(--mut);margin:18px 0 8px">best for</div>
    <div class="chips" id="bestfor"><button class="chip on">slow mornings</button><button class="chip">working</button><button class="chip">dates</button><button class="chip on">quiet</button><button class="chip">friends</button><button class="chip">sunsets</button></div>
    <div class="field" style="margin-top:18px"><label>Little tip (optional)</label><input class="inp" value="go before 9am"></div></div>
-  <div class="bottom" style="bottom:0;left:0;right:0;padding:20px 22px 30px;background:linear-gradient(transparent,#fff 30%)"><button class="btn moss" id="post">Post haunt</button></div></section>
+  <div class="foot"><button class="btn moss" id="post">Post haunt</button></div></section>
 
  <!-- IMPORT -->
  <section class="scr" id="import"><div class="pad top">
@@ -377,14 +386,14 @@ const TOUR=[
   <div class="opc" style="position:absolute;left:16px;right:16px;bottom:14px"><div style="display:flex;gap:10px;align-items:center"><div class="i" style="width:52px;height:52px;border-radius:12px;background-image:url(${IMG(1)});flex:none"></div><div><div style="font-size:16px;font-weight:500">Tea House <span style="font-size:11px;color:var(--mut);font-weight:400">· Ubud</span></div><div style="font-size:11px;color:#56683F;font-weight:600;letter-spacing:.06em">♥ MY HAUNT · WOULD GO BACK</div></div></div>
   <div class="hand" style="font-size:19px;line-height:1.1;margin:8px 0">“come for the matcha, stay for the rain on the roof”</div><div style="display:flex;gap:4px;flex-wrap:wrap"><span class="tag" style="font-size:10px">best for: slow mornings</span><span class="tag" style="font-size:10px">quiet</span><span class="tag" style="font-size:10px">go before 9am</span></div></div></div></div>
   <div class="tt"><div class="t1">Your map, <span class="it">your opinion</span></div><p class="sub" style="margin-top:10px">Not just stars. Say what it feels like, who it’s for and when to go</p></div>`,
- `<div class="pol" style="left:40px;top:120px;--r:-9deg;animation-delay:.1s"><div style="width:130px;height:150px;background-image:url(${IMG(1)})"></div><span>tea house</span></div>
-  <div class="pol" style="left:196px;top:104px;--r:7deg;animation-delay:.3s"><div style="width:130px;height:150px;background-image:url(${IMG(3)})"></div><span>uluwatu</span></div>
-  <div class="pol" style="left:118px;top:240px;--r:-2deg;animation-delay:.5s;z-index:2"><div style="width:140px;height:156px;background-image:url(${IMG(7)})"></div><span>your next haunt?</span></div>
-  <div class="tt" style="text-align:center;top:520px"><div class="t1">Start creating<br><span class="it">your haunts</span></div><p class="sub" style="margin-top:10px">Add the first place you love — a café, a view, a little ritual</p></div>`];
+ `<div class="pol" style="left:40px;top:30px;--r:-9deg;animation-delay:.1s"><div style="width:130px;height:150px;background-image:url(${IMG(1)})"></div><span>tea house</span></div>
+  <div class="pol" style="left:196px;top:14px;--r:7deg;animation-delay:.3s"><div style="width:130px;height:150px;background-image:url(${IMG(3)})"></div><span>uluwatu</span></div>
+  <div class="pol" style="left:118px;top:150px;--r:-2deg;animation-delay:.5s;z-index:2"><div style="width:140px;height:156px;background-image:url(${IMG(7)})"></div><span>your next haunt?</span></div>
+  <div class="tt" style="text-align:center"><div class="t1">Start creating<br><span class="it">your haunts</span></div><p class="sub" style="margin-top:10px">Add the first place you love — a café, a view, a little ritual</p></div>`];
 let ti=0,tt;
-$('#tslides').innerHTML=TOUR.map((h,i)=>`<div class="tour" data-t="${i}" style="position:absolute;inset:0;display:none">${h}</div>`).join('');
+$('#tslides').innerHTML=TOUR.map((h,i)=>`<div class="tour" data-t="${i}" style="position:absolute;inset:0;display:none">${i===3?`<div class="tstage">${h.split('<div class="tt"')[0]}</div><div class="tt"${h.split('<div class="tt"')[1]}`:h}</div>`).join('');
 function startTour(){ti=0;showT()}
-function showT(){$$('#tslides .tour').forEach((s,i)=>{s.style.display=i===ti?'block':'none';s.classList.remove('go');if(i===ti){void s.offsetWidth;s.classList.add('go')}});
+function showT(){$$('#tslides .tour').forEach((s,i)=>{s.style.display=i===ti?'flex':'none';s.classList.remove('go');if(i===ti){void s.offsetWidth;s.classList.add('go')}});
  $$('.tbars b').forEach((b,i)=>{b.style.transition='none';b.style.width=i<ti?'100%':'0';if(i===ti){void b.offsetWidth;b.style.transition='width 5s linear';b.style.width='100%'}});
  const last=ti===3;$('.tbars').style.opacity=last?0:1;$('#tskip').style.opacity=last?0:1;
  $('#tbtn').innerHTML=last?`<button class="btn moss" id="tadd">+ Add your first haunt</button><button style="display:block;width:100%;height:44px;margin-top:6px;color:var(--ink2)" id="texp">Explore first</button>`:`<button class="btn arrow" id="tnext">Next</button>`;
@@ -425,8 +434,9 @@ $('#listrows').innerHTML=CATS.map(([t,n,im])=>`<button class="srow" data-toast="
 
 /* new haunt */
 const picked=[1,2,6];
-function renderPick(){$('#pick').innerHTML=Array.from({length:10},(_,k)=>{const n=k+1,ix=picked.indexOf(n);return `<button class="${ix>=0?'on':''}" data-pk="${n}" style="background-image:url(${IMG(n)})"><i>${ix>=0?ix+1:''}</i></button>`}).join('')+Array.from({length:5},(_,k)=>`<button style="background-image:url(${IMG((k*3)%10+1)});filter:grayscale(.3) brightness(.9)" data-pk="${(k*3)%10+1}"><i></i></button>`).join('')}
+function renderPick(){const pn=document.getElementById('pickn');if(pn)pn.textContent=picked.length;$('#pick').innerHTML=Array.from({length:10},(_,k)=>{const n=k+1,ix=picked.indexOf(n);return `<button class="${ix>=0?'on':''}" data-pk="${n}" style="background-image:url(${IMG(n)})"><i>${ix>=0?ix+1:''}</i></button>`}).join('')+Array.from({length:5},(_,k)=>`<button style="background-image:url(${IMG((k*3)%10+1)});filter:grayscale(.3) brightness(.9)" data-pk="${(k*3)%10+1}"><i></i></button>`).join('')}
 $('#pick').onclick=e=>{const b=e.target.closest('[data-pk]');if(!b)return;const n=+b.dataset.pk,ix=picked.indexOf(n);ix>=0?picked.splice(ix,1):picked.length<10&&picked.push(n);renderPick()};
+$('#pickgo2').onclick=()=>$('#pickgo').click();$('#pickskip').onclick=()=>{go('explore');toast('No rush — tap + whenever you’re ready')};
 renderPick();
 const TPL=[['mag','Magazine'],['film','Film night'],['grid','Grid'],['simple','Simple']];let tpl='mag';
 function renderLayout(){$('#tpls').innerHTML=TPL.map(([k,t])=>`<button class="${k===tpl?'on':''}" data-tp="${k}">${t}</button>`).join('');
@@ -452,6 +462,8 @@ document.addEventListener('click',e=>{
 });
 $('#plus').onclick=()=>sheet('sheet',true);$('#veil').onclick=()=>sheet(null,false);$('#hsave').onclick=()=>sheet('lists',true);
 $('#restart').onclick=()=>go('welcome');
+function fit(){const p=$('#phone');const side=innerWidth>900?340:0;const sc=Math.min(1,(innerWidth-side-(innerWidth>500?48:0))/393,(innerHeight-(innerWidth>500?48:0))/852);p.style.transform=sc<1?`scale(${sc})`:'';p.style.margin=sc<1?`${-(852*(1-sc))/2}px ${-(393*(1-sc))/2}px`:''}
+addEventListener('resize',fit);fit();
 go(location.hash==='#explore'?'explore':'welcome');
 }
 </script></body></html>
